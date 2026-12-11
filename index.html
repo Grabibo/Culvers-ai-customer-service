@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Culver's Customer Care | Student AI Prototype</title>
+<style>
+:root{--navy:#173d72;--blue:#245995;--ink:#192437;--muted:#657187;--line:#e1e6ee;--bg:#f3f5f8;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:17px 22px}.top{max-width:1080px;margin:auto;display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:12px;background:white;color:var(--navy);display:grid;place-items:center;font-size:26px;font-weight:900}.brand{font-weight:800;font-size:19px}.sub{font-size:12px;color:#d9e5f5}.tag{margin-left:auto;border:1px solid #ffffff70;padding:5px 10px;border-radius:30px;font-size:11px}
+main{max-width:1080px;margin:26px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:20px}.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 25px #20334d0c;overflow:hidden}.head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.head h1{font-size:18px;margin:0}.status{font-size:12px;color:#16845b}.status:before{content:"";display:inline-block;width:8px;height:8px;background:#20a56d;border-radius:50%;margin-right:7px}#messages{height:440px;overflow:auto;padding:19px;background:#fbfcfe;display:flex;flex-direction:column;gap:8px}.who{font-size:11px;color:var(--muted);margin-top:5px}.who.user{text-align:right}.bubble{max-width:86%;padding:11px 14px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.bot{background:white;border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}.user{background:var(--navy);color:white;border-top-right-radius:4px;align-self:flex-end}.composer{padding:15px;border-top:1px solid var(--line)}form{display:flex;gap:8px}input{flex:1;min-width:0;border:1px solid #d5dce6;border-radius:10px;padding:12px;font:inherit}button{cursor:pointer;font:inherit}.send{background:var(--navy);color:white;border:0;border-radius:10px;padding:0 19px;font-weight:700}.send:disabled{opacity:.55;cursor:wait}.quicktitle{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 7px}.quick{display:flex;flex-wrap:wrap;gap:7px}.quick button,.reset{border:1px solid var(--line);background:white;border-radius:25px;padding:7px 11px;font-size:12px;color:#34435b}.quick button:hover,.reset:hover{border-color:var(--blue);color:var(--blue)}.side{padding:18px}.side h2{font-size:15px;margin:0 0 8px}.side p{font-size:13px;color:var(--muted);margin:0 0 13px}.step{padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0}.step b{display:block;font-size:12px;color:var(--navy)}.step span{font-size:12px;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f0dfb9;color:#70511c;padding:11px;border-radius:10px;font-size:11px;margin-top:13px}.error{color:#a33131;font-size:12px;margin-top:8px;min-height:18px}.reset{margin-top:12px}footer{max-width:1080px;margin:0 auto 25px;padding:0 16px;text-align:center;color:#778195;font-size:11px}
+@media(max-width:780px){main{grid-template-columns:1fr;margin:15px auto}.side{order:2}#messages{height:390px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">C</div><div><div class="brand">Culver's Customer Care</div><div class="sub">AI Customer Service Assistant · Student prototype</div></div><div class="tag">EDUCATIONAL DEMO</div></div></header>
+<main>
+<section class="panel">
+ <div class="head"><div><h1>How can we help today?</h1><div class="sub" style="color:#657187">Ask a general question about Culver's</div></div><div class="status" id="status">Ready</div></div>
+ <div id="messages" aria-live="polite"><div class="who">Culver's Assistant</div><div class="bubble bot">Welcome! I'm the Culver's Customer Care student prototype. Ask me a general question about the menu or restaurant services. I will refer uncertain or sensitive questions to a team member.</div></div>
+ <div class="composer">
+  <form id="chatForm"><input id="question" maxlength="1000" placeholder="Type your question..." autocomplete="off" aria-label="Type your question"><button class="send" id="send">Send</button></form>
+  <div class="error" id="error" role="status"></div>
+  <div class="quicktitle">Try a sample question</div>
+  <div class="quick">
+   <button type="button" data-q="What is a ButterBurger?">What is a ButterBurger?</button>
+   <button type="button" data-q="What is the difference between a ButterBurger and a Deluxe?">ButterBurger vs. Deluxe</button>
+   <button type="button" data-q="I have a peanut allergy. Can you guarantee the custard is safe?">Food allergy question</button>
+   <button type="button" data-q="What time does my local Culver's close tonight?">Restaurant hours</button>
+  </div>
+ </div>
+</section>
+<aside class="panel side">
+ <h2>How the AI prototype works</h2><p>This demonstration shows the customer-service workflow.</p>
+ <div class="step"><b>1 · INPUT</b><span>Customer enters a question.</span></div>
+ <div class="step"><b>2 · AI PROCESS</b><span>A generative AI model interprets the question and follows customer-service instructions.</span></div>
+ <div class="step"><b>3 · OUTPUT</b><span>The assistant generates a response.</span></div>
+ <div class="step"><b>4 · HUMAN ACTION</b><span>Employees handle allergies, complaints, uncertain facts, and location-specific questions.</span></div>
+ <div class="notice"><strong>Educational prototype only.</strong> This is not an official Culver's website. It is not connected to Culver's systems and does not verify live menu details, prices, ingredients, or hours. Never use it to make food-allergy decisions. Do not enter personal or payment information.</div>
+ <button class="reset" id="reset" type="button">Reset conversation</button>
+</aside>
+</main>
+<footer>Independent student project · Not affiliated with or endorsed by Culver Franchising System, LLC · No customer data is intentionally stored</footer>
+<script>
+/* Replace this placeholder with the deployed Cloudflare Worker URL.
+   Never put an AI provider API key in this file. */
+const API_URL = "PASTE_YOUR_CLOUDFLARE_WORKER_URL_HERE";
+const messagesEl=document.getElementById("messages"),form=document.getElementById("chatForm"),input=document.getElementById("question"),send=document.getElementById("send"),statusEl=document.getElementById("status"),errorEl=document.getElementById("error");
+let history=[];
+function addMessage(text,role){const label=document.createElement("div");label.className="who "+(role==="user"?"user":"");label.textContent=role==="user"?"You":"Culver's Assistant";const bubble=document.createElement("div");bubble.className="bubble "+(role==="user"?"user":"bot");bubble.textContent=text;messagesEl.append(label,bubble);messagesEl.scrollTop=messagesEl.scrollHeight}
+function fallbackCheck(text){return /allerg|peanut|tree nut|gluten|dairy|ingredient|cross.contact|safe for me/i.test(text)}
+async function askAI(question){
+ if(API_URL.includes("PASTE_YOUR"))throw new Error("The AI connection has not been configured yet. Add the Cloudflare Worker URL after the backend is deployed.");
+ const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:[...history,{role:"user",content:question}]})});
+ if(!response.ok){let detail="The assistant is temporarily unavailable. Please try again later.";try{const data=await response.json();if(data.error)detail=data.error}catch{}throw new Error(detail)}
+ const data=await response.json();if(!data.reply)throw new Error("The AI service returned an empty response.");return data.reply;
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();const q=input.value.trim();if(!q)return;
+ errorEl.textContent="";addMessage(q,"user");input.value="";send.disabled=true;statusEl.textContent="Thinking…";
+ try{
+  const reply=await askAI(q);addMessage(reply,"assistant");
+  history.push({role:"user",content:q},{role:"assistant",content:reply});history=history.slice(-10);
+ }catch(err){addMessage(err.message,"assistant");}
+ finally{send.disabled=false;statusEl.textContent="Ready";input.focus()}
+});
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{input.value=b.dataset.q;form.requestSubmit()}));
+document.getElementById("reset").addEventListener("click",()=>{history=[];messagesEl.innerHTML="";errorEl.textContent="";addMessage("Welcome! I'm the Culver's Customer Care student prototype. Ask me a general question about the menu or restaurant services. I will refer uncertain or sensitive questions to a team member.","assistant")});
+</script>
+</body></html>
